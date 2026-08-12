@@ -63,10 +63,17 @@ photograph lands it becomes content: solid, edge to edge, no material.)*
 
 ## Install
 
-**As a plugin, from inside Claude Code:**
+**As a plugin, from inside Claude Code.** Run these **one at a time** — the first
+opens a prompt, and pasting both together makes it read the second line as the
+marketplace address:
 
 ```
 /plugin marketplace add ab12automation-ctrl/liquid-glass-skill
+```
+
+then, once the marketplace is added:
+
+```
 /plugin install apple-design@liquid-glass-skill
 ```
 
