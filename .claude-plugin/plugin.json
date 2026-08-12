@@ -3,5 +3,5 @@
   "description": "Apple's design system and the Liquid Glass material, applied to real interfaces — web (CSS/React) and SwiftUI. Two-layer model, shape geometry, adaptive material, and the accessibility fallbacks the browser doesn't provide.",
   "version": "1.0.0",
   "author": { "name": "Angel Kolarov" },
-  "homepage": "https://github.com/OWNER/REPO"
+  "homepage": "https://github.com/ab12automation-ctrl/liquid-glass-skill"
 }

@@ -28,18 +28,16 @@ overlap with Apple's own prose. Most skill repos assert. Almost none measure.
 
 ## Before anything ships
 
-- [ ] **Decide the name.** `apple-design` is descriptive but sits close to a
-      trademark for a public repo. `liquid-glass-skill` or `hig-design-skill` carry
-      the same meaning with less exposure. Whatever you pick, `NOTICE.md` must stay
-      prominent and the README must open with "unofficial".
+- [x] **Name chosen:** `liquid-glass-skill` for the repo, keeping `apple-design`
+      as the skill id since that is what triggering was measured against.
+      `NOTICE.md` stays prominent and the README opens with "unofficial".
 - [ ] **Smoke-test the plugin path.** `.claude-plugin/marketplace.json` is written
       against the schema Anthropic's own marketplace uses, but the self-hosted
       `path: "."` form has not been exercised. Run
-      `/plugin marketplace add OWNER/REPO` then `/plugin install apple-design@apple-design`
+      `/plugin marketplace add ab12automation-ctrl/liquid-glass-skill` then `/plugin install apple-design@liquid-glass-skill`
       in a scratch project. If it fails, delete the plugin section from the README
       rather than shipping a broken install command — a failed first command is
       worse than one fewer channel.
-- [ ] **Replace `OWNER/REPO`** in README, `plugin.json` and `marketplace.json`.
 - [ ] **Tag `v1.0.0` and attach the packaged `.skill`** to a GitHub release.
 - [ ] **Set repo topics:** `claude-code`, `claude-skill`, `claude-code-plugin`,
       `liquid-glass`, `design-system`, `css`, `swiftui`, `accessibility`.

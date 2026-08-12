@@ -66,14 +66,14 @@ photograph lands it becomes content: solid, edge to edge, no material.)*
 **As a plugin, from inside Claude Code:**
 
 ```
-/plugin marketplace add OWNER/REPO
-/plugin install apple-design@apple-design
+/plugin marketplace add ab12automation-ctrl/liquid-glass-skill
+/plugin install apple-design@liquid-glass-skill
 ```
 
 **Or copy the skill folder:**
 
 ```bash
-git clone https://github.com/OWNER/REPO.git /tmp/apple-design-skill
+git clone https://github.com/ab12automation-ctrl/liquid-glass-skill.git /tmp/apple-design-skill
 cp -R /tmp/apple-design-skill/skills/apple-design ~/.claude/skills/     # personal
 cp -R /tmp/apple-design-skill/skills/apple-design .claude/skills/       # this project only
 ```
