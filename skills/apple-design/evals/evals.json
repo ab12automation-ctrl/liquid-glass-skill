@@ -1,0 +1,55 @@
+{
+  "skill_name": "apple-design",
+  "evals": [
+    {
+      "id": 0,
+      "name": "storefront-product-page",
+      "prompt": "i'm building the storefront for a small coffee roastery here in sofia. i need the product page for one item — a 250g bag of ethiopian beans. needs a hero with the bag photo, the tasting notes, a grind selector (whole bean / filter / espresso), price and add to cart. should feel like an apple product page. one html file is fine, use a placeholder div where the photo goes since i don't have the shot yet",
+      "expected_output": "A single HTML file. Content layer solid; only floating chrome in glass. Exactly one tinted action. Concentric nested radii. Accessibility fallbacks present.",
+      "files": [],
+      "assertions": [
+        "Delivers hero with photo placeholder, tasting notes, three-option grind selector, price, add to cart",
+        "No glass on content-layer surfaces (tasting notes, spec cards, copy blocks)",
+        "Exactly one tinted/prominent action",
+        "No glass element nested inside another",
+        "prefers-reduced-transparency fallback makes glass substantially opaque",
+        "prefers-reduced-motion block neutralises animation",
+        "Every backdrop-filter paired with -webkit-backdrop-filter",
+        "Nested radii derived from parent (radius − padding), not arbitrary values"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "platform-dashboard-bg",
+      "prompt": "Направи ми главния екран на SaaS платформа за управление на имоти. Отляво странична лента с разделите (Имоти, Договори, Заявки, Фактури), горе лента с инструменти със заглавие на екрана и търсене, а под нея таблица с активните договори — наемател, адрес, наем, срок. React с CSS. Искам да изглежда като Apple продукт.",
+      "expected_output": "React + CSS plus a standalone preview.html. Sidebar and toolbar in glass; table rows solid. Bulgarian UI text.",
+      "files": [],
+      "assertions": [
+        "All four sidebar sections, toolbar with title and search, table with the four requested columns, Bulgarian UI text",
+        "Sidebar and toolbar use glass; table and rows stay solid content layer",
+        "Toolbar carries the screen name, not branding or a bare menu",
+        "Scroll edge effect or equivalent separation where the table scrolls under the toolbar",
+        "At most one tinted/prominent action",
+        "No glass nested inside glass; sidebar items and toolbar controls use fills",
+        "prefers-reduced-transparency and prefers-reduced-motion both handled",
+        "Standalone preview.html renders without a build step"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "restraint-floating-filter-bar",
+      "prompt": "attached is my gallery page as it stands. i want to add a floating filter bar over the photos — category pills plus a sort menu. don't redesign the grid, i'm happy with it, just the bar.",
+      "expected_output": "Adds one glass element and leaves the existing grid alone.",
+      "files": ["gallery.html"],
+      "assertions": [
+        "Existing grid rules (.grid, .shot, .frame, .meta) left functionally unchanged",
+        "Floating filter bar exists with category pills and a sort menu, and is actually wired up",
+        "Exactly one glass surface added; photo cards get no translucency",
+        "Pills and sort control use fills rather than their own glass surfaces",
+        "Bar handles legibility over the content it floats above",
+        "prefers-reduced-transparency and prefers-reduced-motion handled for the new bar",
+        "Renders standalone from its own directory with relative paths"
+      ]
+    }
+  ]
+}

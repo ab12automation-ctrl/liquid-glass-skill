@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "apple-design",
+  "description": "Liquid Glass and Apple's design system as a Claude Code skill — unofficial, and verified rather than asserted.",
+  "owner": { "name": "Angel Kolarov" },
+  "plugins": [
+    {
+      "name": "apple-design",
+      "description": "Apple's design system and the Liquid Glass material for real interfaces. The two-layer model that keeps chrome and content apart, the material as five stacked layers rather than a blur, concentric shape geometry, and reduced-transparency / increased-contrast / reduced-motion fallbacks that actually fire. Web (CSS/React) verified in Chrome, Safari and Firefox; SwiftUI symbols type-checked against the macOS 26 SDK. Unofficial, not affiliated with Apple.",
+      "author": { "name": "Angel Kolarov" },
+      "category": "design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/OWNER/REPO.git",
+        "path": ".",
+        "ref": "main"
+      },
+      "homepage": "https://github.com/OWNER/REPO"
+    }
+  ]
+}

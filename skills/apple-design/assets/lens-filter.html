@@ -1,0 +1,48 @@
+<!--
+  Liquid Glass — true refraction (optional, highest-fidelity tier)
+
+  Inline this once per document, then add `lg-refract` to a glass element.
+
+  What it does: `feDisplacementMap` geometrically displaces the backdrop using a
+  map whose red channel drives horizontal offset and green channel vertical
+  offset. The map is neutral (128) through the middle and swings to the extremes
+  only in the outer ~14%, so the backdrop bends at the RIM and stays undistorted
+  in the centre — which is how an actual lens behaves, and the single visual cue
+  that separates Liquid Glass from a frosted rectangle.
+
+  Support is uneven: Chromium honours `backdrop-filter: url(#…)`, WebKit largely
+  does not. liquid-glass.css gates this behind `@supports`, so where it is
+  unavailable the CSS-only rim in `.lg::before` still carries the effect and
+  nothing breaks. Treat it as additive polish, never as the mechanism.
+
+  Cost: a real GPU filter pass on every frame the backdrop changes. Apply it to
+  a handful of elements — a floating toolbar, a hero control — not to a list.
+-->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="lg-lens" x="-10%" y="-10%" width="120%" height="120%"
+            color-interpolation-filters="sRGB">
+
+      <!-- horizontal displacement, encoded in the red channel -->
+      <feImage
+        preserveAspectRatio="none"
+        result="mapX"
+        href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='100'%20height='100'%3E%3ClinearGradient%20id='x'%20x1='0'%20y1='0'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0'%20stop-color='rgb(255,0,0)'/%3E%3Cstop%20offset='0.14'%20stop-color='rgb(128,0,0)'/%3E%3Cstop%20offset='0.86'%20stop-color='rgb(128,0,0)'/%3E%3Cstop%20offset='1'%20stop-color='rgb(0,0,0)'/%3E%3C/linearGradient%3E%3Crect%20width='100'%20height='100'%20fill='url(%23x)'/%3E%3C/svg%3E" />
+
+      <!-- vertical displacement, encoded in the green channel -->
+      <feImage
+        preserveAspectRatio="none"
+        result="mapY"
+        href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='100'%20height='100'%3E%3ClinearGradient%20id='y'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='rgb(0,255,0)'/%3E%3Cstop%20offset='0.14'%20stop-color='rgb(0,128,0)'/%3E%3Cstop%20offset='0.86'%20stop-color='rgb(0,128,0)'/%3E%3Cstop%20offset='1'%20stop-color='rgb(0,0,0)'/%3E%3C/linearGradient%3E%3Crect%20width='100'%20height='100'%20fill='url(%23y)'/%3E%3C/svg%3E" />
+
+      <!-- screen-combine so R carries x and G carries y in one map -->
+      <feBlend in="mapX" in2="mapY" mode="screen" result="map" />
+
+      <!-- scale is the bend strength in px; 30–60 reads as glass, beyond that
+           as a funhouse mirror -->
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="40"
+                         xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>

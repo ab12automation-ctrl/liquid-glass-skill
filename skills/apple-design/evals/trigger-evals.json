@@ -1,0 +1,82 @@
+[
+  {
+    "query": "ok so we're rebuilding the storefront for our coffee roastery and i want it to feel like an apple product page — big product shot, a floating nav that sits over it, one add to cart button. next.js + tailwind. where do i even start with the glass thing",
+    "should_trigger": true
+  },
+  {
+    "query": "my floating toolbar uses backdrop-filter: blur(24px) saturate(180%) and it just looks like a grey box over our hero image, nothing like that glassy thing apple has on ios 26. what am i missing",
+    "should_trigger": true
+  },
+  {
+    "query": "Направи ми таблото за наемодателя в CRM-а — странична лента с разделите, лента с инструменти горе със заглавие и търсене, и таблица с активните договори отдолу. Искам да изглежда като Apple продукт, а не като бутстрап админ панел.",
+    "should_trigger": true
+  },
+  {
+    "query": "we turned on Reduce Transparency to test accessibility and half our controls became unreadable — the labels stayed white on what became a light opaque bar. is there a standard way to handle this or do we hand-write a fallback for every translucent thing",
+    "should_trigger": false
+  },
+  {
+    "query": "building a photo browser in swiftui targeting ios 26. do i need to put glassEffect on the toolbar and the sheet myself or does that come free if i just use the standard components? and what's GlassEffectContainer actually for",
+    "should_trigger": true
+  },
+  {
+    "query": "the corners on our cards look wrong — the thumbnail inside has border-radius 12 and the card is 16 with 10px padding, and it reads kind of pinched. designer mentioned concentric radii but i don't really know what that means in css terms",
+    "should_trigger": true
+  },
+  {
+    "query": "our designer wants that glassmorphism look for the new pricing page. is it literally just backdrop-filter blur with a white overlay at 20% or is there more going on",
+    "should_trigger": true
+  },
+  {
+    "query": "our ipad app has 7 tabs in the tab bar and two of them are actions — Add and Share. the ux consultant says that's wrong for the platform but didn't explain what to do instead. how should this be restructured",
+    "should_trigger": true
+  },
+  {
+    "query": "what's the correct way to do a scroll edge effect on the web? we have a sticky header and when content scrolls underneath the text collides with it. right now there's a 1px border which looks really dated",
+    "should_trigger": true
+  },
+  {
+    "query": "backdrop-filter is tanking scroll performance — we have a table with ~200 rows and each row has a frosted status badge. is there a cheaper way to get that look or should we be doing this differently",
+    "should_trigger": true
+  },
+  {
+    "query": "we need a landing page for our b2b saas — hero, three feature blocks, a testimonial, a pricing table and a footer. audience is mid-market ops managers at logistics companies. can you write the copy and build it in astro",
+    "should_trigger": false
+  },
+  {
+    "query": "our swiftui list with about 4000 rows scrolls badly on an iphone 12. i'm doing ForEach over an array of structs and it seems to rebuild everything on any change. how do i fix the diffing",
+    "should_trigger": false
+  },
+  {
+    "query": "we got rejected from the app store under guideline 4.3, spam — we have six similar apps, one per city. how should we word the response to app review and do we need to consolidate them",
+    "should_trigger": false
+  },
+  {
+    "query": "how do i wire up Apple Pay in our checkout? we're on stripe, i've got the merchant id but the domain verification file keeps 404ing on vercel",
+    "should_trigger": false
+  },
+  {
+    "query": "need a dashboard with four charts — MRR over time, a churn cohort heatmap, and two KPI tiles for ARPU and active seats. what chart types make sense and how should i pick colors so the series stay distinguishable",
+    "should_trigger": false
+  },
+  {
+    "query": "we're standardising on material design 3 for the android app. can you set up the color roles and the type scale as design tokens, and map our existing brand palette onto them",
+    "should_trigger": false
+  },
+  {
+    "query": "Клиентът иска онлайн магазин за плочки — категории, филтри по размер и цвят, кошница и заявка за оферта. Laravel. Откъде да започна със схемата на базата и връзките между продукт, вариант и наличност?",
+    "should_trigger": false
+  },
+  {
+    "query": "write me the launch tweet thread and the product hunt description for our new mac app — it's a menu bar timer for freelancers. we launch tuesday",
+    "should_trigger": false
+  },
+  {
+    "query": "our tailwind config has drifted badly — three different grays, two spacing scales, and buttons defined four different ways across the app. help me consolidate this into a single set of tokens",
+    "should_trigger": false
+  },
+  {
+    "query": "can you review this react component for bugs? it's a date range picker and somehow the end date sometimes ends up before the start date when you cross a month boundary",
+    "should_trigger": false
+  }
+]

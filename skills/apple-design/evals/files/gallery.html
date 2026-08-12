@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Notes — Gallery</title>
+<style>
+  :root { --ink: #14161a; --muted: #6b7280; --line: #e5e7eb; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fafafa;
+  }
+  header { padding: 56px 32px 24px; }
+  header h1 { margin: 0 0 6px; font-size: 40px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    padding: 24px 32px 96px;
+  }
+  .shot {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px;
+  }
+  .shot .frame {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+  }
+  .shot .meta { padding: 10px 4px 2px; }
+  .shot .title { font-size: 15px; font-weight: 600; }
+  .shot .place { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Field Notes</h1>
+  <p>Photographs from the road, 2024–2026.</p>
+</header>
+
+<main class="grid">
+  <figure class="shot"><div class="frame"></div>
+    <figcaption class="meta"><div class="title">Ridge at first light</div><div class="place">Rila · Landscape</div></figcaption></figure>
+  <figure class="shot"><div class="frame"></div>
+    <figcaption class="meta"><div class="title">Tram, eleven past six</div><div class="place">Sofia · Street</div></figcaption></figure>
+  <figure class="shot"><div class="frame"></div>
+    <figcaption class="meta"><div class="title">Salt flats</div><div class="place">Burgas · Landscape</div></figcaption></figure>
+  <figure class="shot"><div class="frame"></div>
+    <figcaption class="meta"><div class="title">Marta, in the doorway</div><div class="place">Plovdiv · Portrait</div></figcaption></figure>
+  <figure class="shot"><div class="frame"></div>
+    <figcaption class="meta"><div class="title">Fog over the yard</div><div class="place">Veliko Tarnovo · Landscape</div></figcaption></figure>
+  <figure class="shot"><div class="frame"></div>
+    <figcaption class="meta"><div class="title">Late shift</div><div class="place">Varna · Street</div></figcaption></figure>
+  <figure class="shot"><div class="frame"></div>
+    <figcaption class="meta"><div class="title">Two chairs</div><div class="place">Sozopol · Still life</div></figcaption></figure>
+  <figure class="shot"><div class="frame"></div>
+    <figcaption class="meta"><div class="title">The long descent</div><div class="place">Pirin · Landscape</div></figcaption></figure>
+</main>
+
+</body>
+</html>

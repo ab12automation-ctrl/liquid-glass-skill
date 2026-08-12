@@ -1,0 +1,42 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  audit:
+    name: material audit + frontmatter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Audit the bundled material
+        run: node skills/apple-design/scripts/audit.mjs skills/apple-design/assets/
+
+      # The frontmatter has been broken before by an unquoted colon inside the
+      # description — it still loaded in Claude Code but failed every strict
+      # parser, which is exactly the kind of thing CI should catch.
+      - name: Frontmatter is valid YAML
+        run: |
+          python3 - <<'PY'
+          import yaml, sys
+          src = open('skills/apple-design/SKILL.md', encoding='utf8').read()
+          meta = yaml.safe_load(src.split('---', 2)[1])
+          assert 'name' in meta and 'description' in meta, meta.keys()
+          assert len(meta['description']) < 1200, 'description too long'
+          print('ok:', meta['name'], f"({len(meta['description'])} chars)")
+          PY
+
+      - name: Assets referenced by SKILL.md exist
+        run: |
+          python3 - <<'PY'
+          import re, pathlib, sys
+          src = open('skills/apple-design/SKILL.md', encoding='utf8').read()
+          missing = [p for p in set(re.findall(r'(?:assets|scripts|references)/[\w.-]+', src))
+                     if not (pathlib.Path('skills/apple-design')/p).exists()]
+          sys.exit(f'missing: {missing}') if missing else print('ok: all referenced files present')
+          PY
